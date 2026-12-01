@@ -2,11 +2,13 @@
 
 ## An experimental version of the Mecrisp-Ice Forth running on the J1a 16bit processor.
 
-Includes the essential files for a build with IceCube2 and UPduino board (Lattice iCE40UP5k).
+Complete setup for a build with openLogix IDE under Win11.
+
+Complete setup for a build with Apio tools under Win10/Win11.
 
 Complete setup for a build with IceStorm tools under Linux.
 
-Complete setup for a build with Apio tools under Win10/Win11.
+Includes the essential files for a build with IceCube2 and Radiant and UPduino v1/2/3 boards (Lattice iCE40UP5k).
 
 ## News
 
@@ -22,28 +24,30 @@ Added:   "millis" and friends (based on the hw timer1 interrupt)
 
 ## Build
 
-The build does not require any other tools except the IceCube2 or the IceStorm. The ram's verilog source
-includes the nucleus.fs image already (the Mecrisp-Ice Forth latest).
+The build does not require any other tools except the IceCube2, Radiant, IceStorm, Apio or OpenLogix.
+The ram's verilog source includes the nucleus.fs image already (the Mecrisp-Ice Forth 1.2).
 
-Note: The UPduino board requires a much better decoupling and pcb layout..
+Note: The UPduino v1.0 board requires a much better decoupling and pcb layout..
 
-Update 16-JAN-2018: Works under the IceCube2 with PLL at 30MHz, the board has been enhanced with a better decoupling.
-Under the IceStorm it works fine at 20MHz external clock.
+Update 1-DEC-2026: Works under the openLogix IDE (upduino31 board) in win11.
 
-Update 1-FEB-2018: Tested with 24MHz (48/2) internal oscillator under the IceCube2. 
+Update 1-FEB-2018: Tested with 24MHz (48/2) internal oscillator under the IceCube2 and Radiant. 
 Oscillator's frequency is 23.960MHz with +/-30kHz jitter (at ambient temperature). Works fine.
+
+Update 16-JAN-2018: Works under the IceCube2 with PLL at 30MHz, the v1.0 board has been enhanced with a better decoupling.
+Under the IceStorm it works fine at 20MHz external clock.
 
 Modifications done:
 
 1. full 15kB of block ram availbale for the Forth now
-2. changes for load/save with UPduino (s/l into the onboard bitstream SPI flash, the "Files")
+2. changes for load/save with UPduino (save/load into the onboard bitstream SPI flash, the "Files")
 3. experiments with linear io addressing (instead of one-hot)
 4. experiments with 48bit ticks, atomic timestamp with "now"
 5. millis with hw timer1 interrupt (works with 100kHz interrupt freq too)
 6. the ram_test.v prepared for IceCube2 and IceStorm (includes the nucleus.fs image)
 7. etc.
 
-With the IceCube2:
+With the IceCube2/Radiant:
 
 1. create a project
 2. copy the icecube version verilog files into the project (as the source files)
@@ -67,8 +71,16 @@ With the Apio:
 0. you must have the Apio installed
 1. copy the Apio version files into a directory
 2. cd to the directory and build it with "apio build"
-3. details with "apio report -v"
-4. uploading the bitstream not tested yet.
+3. details with "apio report -v".
+
+With the openLogix IDE and UPduino v2.0 and higher:
+
+0. you must have the openLogix IDE installed
+1. copy the openLogix version files into a working directory
+2. modify the line in the upduino31.json to : "usb": {"vid": "0403", "pid": "6014"},
+3. use upduino31 board
+4. use the IDE to build and upload the bitstream into the fpga
+5. uploading and running the bitstream tested OK with v2.0 board.
 
 
 ## Single Port RAM 
@@ -105,24 +117,34 @@ without a lost (ISRs are simple double counters counting the pulses). See the te
 
 ## Load/Save
 
-You may save your current dictionary into any "File" with number higher than #2 with "save" (ie. "10 save") anytime.
-A File size here is 64kB.
+You may Save your complete current dictionary into a "File", with the File number higher than #2 
+with "save" (ie. "7 save") anytime during the session.
 
-You may load a dictionary manually from any File higher than #2 with "load" (ie. "7 load") anytime.
+A File size here is always 64kB and the Files #0, #1 and #2 are used for the fpga bitstream (!).
+
+The File #3 is special - when not empty mecrisp Loads the dictionary from there upon reset or power-on.
+
+You may Load a dictionary manually from any File higher than #2 with "load" (ie. "7 load") anytime during the session.
+
+The save/load always works with complete 15kB - the content of entire bram.
+
+Upon reset or power-on the Mecrisp Forth always loads a dictionary from the File #3 (when not empty) by default.
+
+In order to start with your complete current disctionary do Save the dictiobnary to the File #3.
 
 Note: Mind the UPduino's SPI flash is only 4MB large.
-
-The save/load always works with complete 15kB - the content of entire ram.
 
 ## Serial console
 
 The best Serial settings for the fastest upload: 115k2, 8n2 (2 stopbits) with interrupt disabled (dint).
 
-With ie. TeraTerm: set LF/LF, 50ms line tx delay, when 8n1 used set char tx delay to 1ms.
+With ie. TeraTerm: set LF/LF, 50ms line tx delay, when 8n1 is used set char tx delay to 1ms.
 
 When interrupt is enabled (eint) always use 1ms char delay.
 
 You may change the baudrate in the uart.v (see the params - cpu freq and baudrate).
+
+The RGB led indicates the RX/TX activity (blue/green).
 
 ## More info
 
@@ -178,5 +200,5 @@ Provided as-is.
 
 None warranties of any kind are provided.
 
-by IgorM, Dec 2017
+by IgorM, Dec 2017 (last update 12/2026)
 
