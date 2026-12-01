@@ -132,7 +132,7 @@ Upon reset or power-on the Mecrisp Forth always loads a dictionary from the File
 
 In order to start with your complete current disctionary do Save the dictiobnary to the File #3.
 
-Note: Mind the UPduino's SPI flash is only 4MB large.
+Note: Mind the UPduino's SPI flash is only 4MB large (thus there is 61 Files available).
 
 ## Serial console
 
@@ -148,7 +148,7 @@ The RGB led indicates the RX/TX activity (blue/green).
 
 ## More info
 
-For more information on Mecrisp-Ice, J1a CPU, UPduino boards and IceStorm tool chain you may see:
+For more information on the Mecrisp-Ice, the J1a CPU, the UPduino boards and the IceStorm, the Apio and the openLogix IDE you may see:
 
 http://mecrisp.sourceforge.net/
 
@@ -199,12 +199,12 @@ pi f# 1.23456e-775 f/ fs. 2.544706e775  ok.
 
 My thanks to MatthiasK for his kind support with Mecrisp-Ice, to JamesB for providing the j1a cpu,
 to GrantJ for shipping me the UPduino v1 and v2 boards, DaveS and CliffordW for their support with 
-the IceStorm tools and to user "zapta" from the eevblog.com (tm) for his effort with apio and Logix IDE tools.
+the IceStorm tools and to user "zapta" from the eevblog.com (tm) for his effort with Apio and Logix IDE tools.
 
 Provided as-is.
 
 None warranties of any kind are provided.
 
-by IgorM, Dec 2017
-Update Dec 2026
+by IgorM, Dec 2017.
+Update by IgorM, Dec 2026.
 
