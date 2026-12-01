@@ -1,6 +1,6 @@
 # UPduino FPGA Mecrisp-Ice Forth with full 15kB of block ram
 
-## An experimental version of the Mecrisp-Ice Forth running on the J1a 16bit processor.
+## An experimental version of the Mecrisp-Ice Forth running on the J1a 16bit processor on UPduino v1/2/3 boards.
 
 Complete setup for a build with openLogix IDE under Win11.
 
@@ -158,6 +158,11 @@ http://www.latticesemi.com/en/Products/DevelopmentBoardsAndKits/GnarlyGreyUPDuin
 
 https://github.com/cliffordwolf/icestorm
 
+https://fpgawars.github.io/apio/docs/quick-start/
+
+https://www.openlogix.org/logix-ide/tutorial/
+
+
 ```
 Mecrisp-Ice 1.2
 
@@ -193,12 +198,13 @@ pi f# 1.23456e-775 f/ fs. 2.544706e775  ok.
 ```
 
 My thanks to MatthiasK for his kind support with Mecrisp-Ice, to JamesB for providing the j1a cpu,
-to GrantJ for shipping the UPduino v1 and v2 boards, and DaveS and CliffordW for their support with 
-the IceStorm tools.
+to GrantJ for shipping me the UPduino v1 and v2 boards, DaveS and CliffordW for their support with 
+the IceStorm tools and to user "zapta" from the eevblog.com (tm) for his effort with apio and Logix IDE tools.
 
 Provided as-is.
 
 None warranties of any kind are provided.
 
-by IgorM, Dec 2017 (last update 12/2026)
+by IgorM, Dec 2017
+Update Dec 2026
 
