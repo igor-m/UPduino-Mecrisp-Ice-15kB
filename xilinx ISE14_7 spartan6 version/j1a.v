@@ -1,6 +1,11 @@
 
 `default_nettype none
 
+// Mecrisp-Ice Forth port for Spartan6 SLX9 board by IgorM FEB-2026
+// For more info see the Mecrisp-Ice repo https://sourceforge.net/projects/mecrisp/files/
+// works under ISE 14.7
+// This is the main.v under Logix IDE (perhaps rename the top to main below)
+
  // ######   ADDRESSING DEFINES for IOs and PERIPHERALs   #################
 
         `define addr_porta_in        16'd01  // 
@@ -31,9 +36,9 @@
 
 module top(
 
-           input wire clk50,
+           input wire clk50,        // 50MHz external clock
 
-           output wire [7:0]  GPIO_LED,  // LEDS
+           output wire [7:0]  GPIO_LED,  // board LEDS
 
            output wire TXD,        // UART TX
            input  wire RXD,        // UART RX
@@ -41,10 +46,10 @@ module top(
            output wire CTS,        // UART CTS - PIO3_05
            input  wire RTS,        // UART RTS - PIO3_06
 
-           output wire BSF_SCK,     // Flash SCK
-           input  wire BSF_MISO,    // Flash MISO
-           output wire BSF_MOSI,    // Flash MOSI
-           output wire BSF_CS,      // Flash CS
+           output wire BSF_SCK,     // SPI Flash SCK
+           input  wire BSF_MISO,    // SPI Flash MISO
+           output wire BSF_MOSI,    // SPI Flash MOSI
+           output wire BSF_CS,      // SPI Flash CS
            
            input wire INTR0,
            input wire INTR1,
@@ -62,7 +67,7 @@ module top(
            input wire reset_button
 );
 
-  // ######   Clock   #########################################
+  // ######   50MHz external Clock   #########################################
 
   wire clk = clk50;
 

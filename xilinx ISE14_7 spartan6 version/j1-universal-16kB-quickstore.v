@@ -1,9 +1,8 @@
 
 `default_nettype none
 
-// Mecrisp-Ice Forth port for Spartan6 SLX9 board by iMo FEB-2026
+// Mecrisp-Ice Forth port for Spartan6 SLX9 board by IgorM FEB-2026
 // works under ISE 14.7
-// This the main.v under Logix IDE
 
 module j1(
 
