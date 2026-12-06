@@ -1,6 +1,8 @@
-# UPduino FPGA Mecrisp-Ice Forth with full 15kB of block ram
+# UPduino/Spartan6 FPGA Mecrisp-Ice Forth with full 15kB/16kB of block ram
 
-## An experimental version of the Mecrisp-Ice Forth running on the J1a 16bit processor on UPduino v1/2/3 boards.
+## An experimental version of the Mecrisp-Ice Forth running on the J1a 16bit processor on UPduino v1/2/3 and Spartan6 boards.
+
+NEW: Complete setup for a build with ISE14.7 IDE for a Spartan6 SLX9 board.
 
 Complete setup for a build with openLogix IDE under Win11.
 
@@ -82,8 +84,13 @@ With the openLogix IDE and UPduino v2.0 and higher:
 4. use the IDE to build and upload the bitstream into the fpga
 5. uploading and running the bitstream tested OK with v2.0 board.
 
+With the Xilinx ISE14.7 IDE and Spartan6 SLX9 board:
 
-## Single Port RAM 
+0. you must have the ISE14.7 IDE installed
+1. TBD - see the changes in the verilog
+2. uploading and running the bitstream tested OK with a SLX9 board.
+
+## Single Port RAM (UPduino boards only)
 
 You may now use 4 x 16kWords of FPGA internal single port ram, called SPRAM.
 
