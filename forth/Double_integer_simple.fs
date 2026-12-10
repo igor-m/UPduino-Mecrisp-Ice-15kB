@@ -1,5 +1,7 @@
 \ ============================================================
 \ Simple 32-BIT INTEGER LIBRARY FOR 16-BIT FORTH  
+\ For ZAPTA'S "forth-engine" only
+\ NOT for mecrisp-ice forth
 \
 \ by IgorM and Claude, DEC2026
 \ Provided "as is," without warranties of any kind, either 
