@@ -104,6 +104,17 @@ VARIABLE DN
   R>                           \ rem2 qlo qhi
   ROT DROP ;                   \ qlo qhi
 
+: UDM* ( lo hi u -- plo phi )     \ unsigned double * unsigned single
+  >R R@ *                         \ lo (hi*u low cell)
+  SWAP R> UM*                     \ hi*u  plo phi
+  ROT + ;                         \ plo  phi+hi*u
+
+: DM* ( lo hi n -- lo hi )        \ signed double * signed single
+  2DUP XOR 0< >R                  \ result negative if signs differ
+  ABS >R DUP 0< IF DNEGATE THEN R>
+  UDM*
+  R> IF DNEGATE THEN ;
+
 \ ---- printing ----
 : UD. ( ud -- )                 \ unsigned double
   0 DN !
