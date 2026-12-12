@@ -25,6 +25,8 @@
 \   +4  its help text's address (0 for none)
 \   +6  its name's length, 128 if it's immediate, 64 if compile-only
 \   +7  its name, in capitals, then a 0 if needed to end on an even address
+\
+\ Modded by IgorM dec2026 - some words visibility for double, recogniser for double
 
 help-text
 Type words and numbers, separated by spaces, then press Enter.
