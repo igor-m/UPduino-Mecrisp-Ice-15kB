@@ -8,6 +8,8 @@
 \ express or implied.
 \
 \ ============================================================
+\
+\
 \ ===== DOUBLE-INTEGER LIBRARY =====
 \ Doubles are ( lo hi ). Assumes 16-bit cells, true = -1.
 DECIMAL
@@ -129,12 +131,6 @@ VARIABLE DN
 
 : D. ( d -- )                   \ signed double
   DUP 0< IF 45 EMIT DNEGATE THEN UD. ;
-
-\ helper: build a*10000 + b                 ( a b -- lo hi )
-\ a and b must not be negative, b must be 0..9999
-: #D ( a b -- lo hi )      \ a*10000 + b, b in 0..9999
-  SWAP 10000 UM*           \ b  a*10000 (lo hi)
-  ROT 0 D+ ;               \ add b as a double
 
 \ ============================================================
 \ END OF 32-BIT INTEGER LIBRARY
